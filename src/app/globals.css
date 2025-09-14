@@ -2,32 +2,204 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+/* Dotted vertical guides (syntax safe) */
+.vlines {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px,
+    transparent 160px
+  );
+  opacity: 0.25;
+  pointer-events: none;
 }
 
-@media (prefers-color-scheme: dark) {
+:root { --bg: #0a0b0a; }
+html, body { height: 100%; }
+body { background: white; color: #fff; }
+
+@layer base {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+
+/* Dark neon panel with inner green gradient */
+.dp-card{
+  position:relative;
+  border-radius:18px;
+  background: linear-gradient(180deg,#0b110e 0%,#0a100d 100%);
+  outline:1px solid #0f1a14;
+  box-shadow:
+    0 0 0 1px rgba(34,240,139,.03) inset,
+    0 16px 48px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+
+/* Green gradient glow that sits inside the card (top-right bias) */
+.dp-card::before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(360px 260px at 90% 18%, rgba(34,240,139,.26), rgba(34,240,139,.06) 55%, transparent 60%),
+    radial-gradient(900px 520px at 50% 0%, rgba(34,240,139,.08), transparent 70%);
+  mix-blend-mode:screen;
+}
+
+/* Subtle star specks */
+.dp-card::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(#ffffffcc 1px, transparent 1.2px) 0 0/18px 18px,
+    radial-gradient(#ffffffa8 .8px, transparent .95px) 7px 10px/20px 20px;
+  opacity:.05;
+}
+
+/* Pixel tiles cluster (top-right) */
+.pixel-corner{
+  position:absolute; right:14px; top:14px; z-index:1;
+  display:grid; grid-template-columns:repeat(3, 14px); gap:6px; opacity:.9;
+}
+.pixel-corner span{
+  width:14px; height:14px; border-radius:3px;
+  background:linear-gradient(180deg,#183426,#0f1f17);
+  border:1px solid #224232;
+  box-shadow:0 0 12px rgba(34,240,139,.16);
+}
+.pixel-corner span.dim{ opacity:.6 }
+.pixel-corner span.sm { width:10px; height:10px; opacity:.75 }
+
+/* Neon plus connectors */
+.plus{
+  position:absolute; width:18px; height:18px; border-radius:50%;
+  display:grid; place-items:center;
+  color:#d7f0e3; background:rgba(255,255,255,.07);
+  font-weight:700; line-height:1; font-size:12px;
+}
+
+/* Green bullet dots for lists (Tailwind marker support fallback) */
+.dp-list{ list-style: disc; padding-left:1.25rem; }
+.dp-list li::marker{ color:#22f08b; }
+
+
+.logo-tile{
+  width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:var(--accent);
+    background:
+      radial-gradient(60% 60% at 30% 25%, rgba(34,240,139,.28), transparent 60%),
+      linear-gradient(160deg, #0e1512, #0a120e);
+    border:1px solid #183225;
+    box-shadow:0 0 0 2px rgba(34,240,139,.04) inset, 0 6px 18px rgba(0,0,0,.35);
+}
+
+/* Board */
+.tl-board{
+  position:relative;
+  height:520px;
+  overflow:hidden;
+  padding:72px 24px 64px;
+}
+.tl-board::after{
+  content:""; position:absolute; inset:-40% -10% -30% -10%;
+  background:
+    radial-gradient(60% 30% at 30% 5%, rgba(34,240,139,.10), transparent 60%),
+    radial-gradient(80% 40% at 95% 10%, rgba(34,240,139,.06), transparent 55%);
+  mix-blend-mode:overlay; opacity:.7; pointer-events:none;
+}
+
+/* Task chip */
+.task{
+  position:absolute;
+  right: 2px;
+  height:44px;
+  padding-left:40px;
+  display:flex; align-items:center; gap:10px;
+  color:#cfe8dc;
+  background-color: rgb(0, 7, 0);
+  max-width: 180px;
+  border-radius: 10px;
+  border: 1px solid rgb(0, 59, 0);
+  box-shadow:
+    0 1px 0 rgba(1, 58, 30, 0.12) inset,
+    0 0 0 2px rgba(34,240,139,.04) inset,
+    0 12px 30px rgba(0,0,0,.5);
+}
+.task:hover{
+  box-shadow:
+    0 1px 0 rgba(34,240,139,.18) inset,
+    0 0 0 2px rgba(34,240,139,.07) inset,
+    0 0 30px var(--glow);
+}
+
+
+/* Green glowing dot for icon */
+.dot{
+  position:absolute; left:-18px; top:50%; transform:translateY(-50%);
+  width:30px; height:38px; border-radius:50%;
+  display:grid; place-items:center;
+  background:
+    radial-gradient(65% 65% at 40% 35%, rgba(34,240,139,.55), rgba(34,240,139,.15) 60%, transparent 61%),
+    linear-gradient(180deg, #102018, #0a1712);
+  border:1px solid #224232;
+  box-shadow:0 0 0 2px rgba(34,240,139,.06) inset, 0 0 18px var(--glow);
+  color:#8ff0c3; /* for icon stroke */
 }
